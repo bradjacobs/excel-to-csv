@@ -51,7 +51,7 @@ public class SheetConfig {
         return trimStringValues;
     }
 
-    public Set<SanitizeType> getCharSanitizeFlags() {
+    public Set<SanitizeType> sanitizeTypes() {
         return sanitizeTypes;
     }
 

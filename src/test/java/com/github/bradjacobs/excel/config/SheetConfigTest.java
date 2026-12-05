@@ -32,7 +32,7 @@ class SheetConfigTest {
         assertFalse(config.skipBlankColumns());
         assertFalse(config.skipHiddenCells());
         assertTrue(config.trimStringValues());
-        assertEquals(SpecialCharacterSanitizer.DEFAULT_FLAGS, config.getCharSanitizeFlags());
+        assertEquals(SpecialCharacterSanitizer.DEFAULT_FLAGS, config.sanitizeTypes());
     }
 
     @Test
@@ -78,7 +78,7 @@ class SheetConfigTest {
         assertTrue(config.skipBlankColumns());
         assertTrue(config.skipHiddenCells());
         assertFalse(config.trimStringValues());
-        assertTrue(config.getCharSanitizeFlags().isEmpty());
+        assertTrue(config.sanitizeTypes().isEmpty());
     }
 
     @Test
@@ -93,7 +93,7 @@ class SheetConfigTest {
 
         assertEquals(
                 EnumSet.of(SPACES, QUOTES, BASIC_DIACRITICS, DASHES),
-                config.getCharSanitizeFlags());
+                config.sanitizeTypes());
     }
 
     @Test
@@ -105,7 +105,7 @@ class SheetConfigTest {
                 .sanitizeDashes(false)
                 .build();
 
-        assertTrue(config.getCharSanitizeFlags().isEmpty());
+        assertTrue(config.sanitizeTypes().isEmpty());
     }
 
     @Test
@@ -123,7 +123,7 @@ class SheetConfigTest {
 
         assertEquals(
                 EnumSet.of(SPACES, QUOTES, BASIC_DIACRITICS, DASHES),
-                config.getCharSanitizeFlags());
+                config.sanitizeTypes());
     }
 
     @Test
@@ -134,14 +134,14 @@ class SheetConfigTest {
                 .build();
 
         assertTrue(config.trimStringValues());
-        assertTrue(config.getCharSanitizeFlags().isEmpty());
+        assertTrue(config.sanitizeTypes().isEmpty());
     }
 
     @Test
     void returnedSanitizeFlagsAreImmutable() {
         SheetConfig config = SheetConfig.builder().build();
 
-        Set<SanitizeType> sanitizeFlags = config.getCharSanitizeFlags();
+        Set<SanitizeType> sanitizeFlags = config.sanitizeTypes();
 
         assertThrows(UnsupportedOperationException.class, () -> sanitizeFlags.add(DASHES));
     }
@@ -162,8 +162,8 @@ class SheetConfigTest {
 
         SheetConfig secondConfig = builder.build();
 
-        assertEquals(EnumSet.of(SPACES, QUOTES), firstConfig.getCharSanitizeFlags());
-        assertEquals(EnumSet.of(DASHES, BASIC_DIACRITICS), secondConfig.getCharSanitizeFlags());
+        assertEquals(EnumSet.of(SPACES, QUOTES), firstConfig.sanitizeTypes());
+        assertEquals(EnumSet.of(DASHES, BASIC_DIACRITICS), secondConfig.sanitizeTypes());
     }
 
     @Test
@@ -192,7 +192,7 @@ class SheetConfigTest {
     @Test
     void sheetConfigSanitizeFlagsUnmodifiable() {
         SheetConfig config = SheetConfig.builder().build();
-        Set<SanitizeType> flags = config.getCharSanitizeFlags();
+        Set<SanitizeType> flags = config.sanitizeTypes();
         assertThrows(UnsupportedOperationException.class, () -> {
             flags.add(DASHES);
         });

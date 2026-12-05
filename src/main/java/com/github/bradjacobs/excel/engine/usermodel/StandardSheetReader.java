@@ -23,7 +23,7 @@ public class StandardSheetReader {
     // TODO - consider alternate ways to construct this
     public StandardSheetReader(SheetConfig sheetConfig) {
         this.sheetConfig = sheetConfig;
-        this.cellValueReader = new CellValueReader(sheetConfig.trimStringValues(), sheetConfig.getCharSanitizeFlags());
+        this.cellValueReader = new CellValueReader(sheetConfig.trimStringValues(), sheetConfig.sanitizeTypes());
     }
 
     public SheetContent toSheetContent(Sheet sheet) {
