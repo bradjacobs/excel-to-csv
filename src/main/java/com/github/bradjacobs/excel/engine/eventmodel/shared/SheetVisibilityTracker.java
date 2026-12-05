@@ -9,7 +9,7 @@ import java.util.Set;
 /**
  * Tracks hidden row/column indices while parsing a sheet.
  */
-public final class SheetVisibilityTracker implements SheetContentHandler.SheetContentEmitPolicy {
+public final class SheetVisibilityTracker implements SheetContentEmitPolicy {
     private final Set<Integer> hiddenRows = new HashSet<>();
     private final Set<Integer> hiddenColumns = new HashSet<>();
 

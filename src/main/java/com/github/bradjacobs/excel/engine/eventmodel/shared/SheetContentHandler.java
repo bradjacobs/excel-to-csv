@@ -25,14 +25,6 @@ public class SheetContentHandler implements XSSFSheetXMLHandler.SheetContentsHan
     private static final int NO_PREVIOUS_ROW = -1;
     private static final int NO_PREVIOUS_COLUMN = -1;
 
-    public interface SheetContentEmitPolicy {
-        boolean shouldEmitRow(int rowIndex);
-        boolean shouldEmitColumn(int columnIndex);
-        default boolean shouldEmitCell(int rowIndex, int columnIndex) {
-            return shouldEmitRow(rowIndex) && shouldEmitColumn(columnIndex);
-        }
-    }
-
     private static final SheetContentEmitPolicy DEFAULT_POLICY =
             new SheetContentEmitPolicy() {
                 @Override public boolean shouldEmitRow(int rowIndex) { return true; }
