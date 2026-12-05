@@ -51,6 +51,7 @@ public class StringRowConsumer implements Consumer<List<String>> {
      * Holds current row data consumed.
      */
     private final List<List<String>> rows = new ArrayList<>();
+    private boolean finalized = false; // internal flag to support Idempotency
     /**
      * The current maximum column count observed after normalizing rows.
      */
@@ -91,6 +92,9 @@ public class StringRowConsumer implements Consumer<List<String>> {
      */
     @Override
     public void accept(List<String> row) {
+        if (finalized) {
+            throw new IllegalStateException("Cannot accept rows after finalization");
+        }
         if (skipBlankRows && isEmptyRow(row)) {
             return;
         }
@@ -186,12 +190,16 @@ public class StringRowConsumer implements Consumer<List<String>> {
     }
 
     private void performFinalRowCleanUpIfNeeded() {
+        if (finalized) {
+            return;
+        }
         removeTrailingBlankRows();
         // Ensure all rows have are uniform width before potentially filtering columns.
         for (List<String> row : rows) {
             padRowRightToWidth(row, maxColumnCount);
         }
         filterBlankColumnsIfNeeded();
+        finalized = true;
     }
 
     /**

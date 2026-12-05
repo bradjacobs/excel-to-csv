@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
 import java.util.Arrays;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -396,6 +397,22 @@ class StringRowConsumerTest {
             String[][] input = {};
             String[][] expected = {};
             runConsumerTest(createPruneBlankColumnConsumer(), input, expected);
+        }
+
+        // ensure data not corrupted if call generateRowDataList twice
+        @Test
+        void generateRowDataListShouldBeIdempotentWhenSkippingBlankColumns() {
+            StringRowConsumer consumer = StringRowConsumer.of(false, true);
+
+            consumer.accept(List.of("A", "", "C", "D"));
+
+            List<List<String>> first = consumer.generateRowDataList();
+            assertEquals(List.of(List.of("A", "C", "D")), first);
+
+            List<List<String>> second = consumer.generateRowDataList();
+
+            assertEquals(List.of(List.of("A", "C", "D")), second);
+            assertEquals(List.of(List.of("A", "C", "D")), first);
         }
     }
 
