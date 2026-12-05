@@ -7,12 +7,12 @@ import com.github.bradjacobs.excel.request.SheetInfo;
 
 import java.io.InputStream;
 
-public class EventSheet implements SheetInfo {
+public class SheetSource implements SheetInfo {
     private final int index;
     private final String name;
     private final InputStream inputStream;
 
-    public EventSheet(int index, String name, InputStream inputStream) {
+    public SheetSource(int index, String name, InputStream inputStream) {
         this.index = index;
         this.name = name;
         this.inputStream = inputStream;

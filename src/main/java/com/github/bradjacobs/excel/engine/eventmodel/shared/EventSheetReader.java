@@ -12,7 +12,7 @@ import java.util.List;
 
 public interface EventSheetReader {
 
-    List<EventSheet> getSheets() throws IOException, InvalidFormatException;
+    List<SheetSource> getSheetSources() throws IOException, InvalidFormatException;
 
     List<List<String>> read(InputStream inputStream) throws SAXException, IOException;
 }

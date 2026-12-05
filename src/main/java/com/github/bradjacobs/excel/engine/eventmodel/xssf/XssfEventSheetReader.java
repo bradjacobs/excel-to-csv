@@ -4,7 +4,7 @@
 package com.github.bradjacobs.excel.engine.eventmodel.xssf;
 
 import com.github.bradjacobs.excel.config.SheetConfig;
-import com.github.bradjacobs.excel.engine.eventmodel.shared.EventSheet;
+import com.github.bradjacobs.excel.engine.eventmodel.shared.SheetSource;
 import com.github.bradjacobs.excel.engine.eventmodel.shared.EventSheetProvider;
 import com.github.bradjacobs.excel.engine.eventmodel.shared.EventSheetReader;
 import com.github.bradjacobs.excel.engine.eventmodel.shared.SheetContentHandler;
@@ -83,7 +83,7 @@ public class XssfEventSheetReader implements EventSheetReader {
     }
 
     @Override
-    public List<EventSheet> getSheets() throws IOException, InvalidFormatException {
+    public List<SheetSource> getSheetSources() throws IOException, InvalidFormatException {
         return EVENT_SHEET_PROVIDER.getSheets(reader);
     }
 

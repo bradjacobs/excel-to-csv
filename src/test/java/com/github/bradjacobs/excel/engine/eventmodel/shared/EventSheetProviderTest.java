@@ -33,22 +33,22 @@ class EventSheetProviderTest {
         };
 
         EventSheetProvider eventSheetProvider = new EventSheetProvider();
-        List<EventSheet> eventSheets = null;
+        List<SheetSource> sheetSources = null;
 
         try (OPCPackage pkg = OPCPackage.open(testFilePath.toFile())) {
             XSSFReader reader = new XSSFReader(pkg);
-            eventSheets = eventSheetProvider.getSheets(reader);
-            for (int i = 0; i < eventSheets.size(); i++) {
-                EventSheet sheet = eventSheets.get(i);
+            sheetSources = eventSheetProvider.getSheets(reader);
+            for (int i = 0; i < sheetSources.size(); i++) {
+                SheetSource sheet = sheetSources.get(i);
                 assertEquals(i, sheet.getIndex());
                 assertEquals(expectedSheetNames[i], sheet.getName());
                 assertNotNull(sheet.getInputStream());
             }
         }
         finally {
-            if (eventSheets != null) {
-                for (EventSheet eventSheet : eventSheets) {
-                    IOUtils.closeQuietly(eventSheet.getInputStream());
+            if (sheetSources != null) {
+                for (SheetSource sheetSource : sheetSources) {
+                    IOUtils.closeQuietly(sheetSource.getInputStream());
                 }
             }
         }

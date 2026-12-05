@@ -23,17 +23,17 @@ public class EventSheetProvider {
      * @throws IOException exception
      * @throws InvalidFormatException exception
      */
-    public List<EventSheet> getSheets(XSSFReader reader) throws IOException, InvalidFormatException {
+    public List<SheetSource> getSheets(XSSFReader reader) throws IOException, InvalidFormatException {
         Validate.isTrue(reader != null, "Must provide an XSSFReader reader");
 
-        List<EventSheet> sheets = new ArrayList<>();
+        List<SheetSource> sheets = new ArrayList<>();
         XSSFReader.SheetIterator sheetIterator = reader.getSheetIterator();
         int sheetIndex = 0;
 
         while (sheetIterator.hasNext()) {
             InputStream sheetStream = sheetIterator.next();
             String sheetName = sheetIterator.getSheetName();
-            sheets.add(new EventSheet(sheetIndex, sheetName, sheetStream));
+            sheets.add(new SheetSource(sheetIndex, sheetName, sheetStream));
             sheetIndex++;
         }
         return sheets;

@@ -5,7 +5,7 @@ package com.github.bradjacobs.excel.engine.eventmodel;
 
 import com.github.bradjacobs.excel.api.ExcelWorkbookReader;
 import com.github.bradjacobs.excel.config.SheetConfig;
-import com.github.bradjacobs.excel.engine.eventmodel.shared.EventSheet;
+import com.github.bradjacobs.excel.engine.eventmodel.shared.SheetSource;
 import com.github.bradjacobs.excel.engine.eventmodel.shared.EventSheetReader;
 import com.github.bradjacobs.excel.engine.eventmodel.xssf.XssfEventSheetReader;
 import com.github.bradjacobs.excel.engine.eventmodel.xssfb.XssfbEventSheetReader;
@@ -64,9 +64,9 @@ public class EventModelExcelReader implements ExcelWorkbookReader {
 
             EventSheetReader eventSheetReader = createEventSheetReader(pkg, sheetConfig);
 
-            List<EventSheet> selectedSheets = fetchSelectedSheets(eventSheetReader, request.getSheetSelector());
+            List<SheetSource> selectedSheets = fetchSelectedSheets(eventSheetReader, request.getSheetSelector());
 
-            for (EventSheet selectedSheet : selectedSheets) {
+            for (SheetSource selectedSheet : selectedSheets) {
                 try (InputStream sheetInputStream = selectedSheet.getInputStream()) {
                     List<List<String>> sheetDataRows = eventSheetReader.read(sheetInputStream);
                     sheetContentList.add(new BasicSheetContent(selectedSheet.getName(), sheetDataRows));
@@ -80,10 +80,10 @@ public class EventModelExcelReader implements ExcelWorkbookReader {
         return sheetContentList;
     }
 
-    private List<EventSheet> fetchSelectedSheets(EventSheetReader eventSheetReader, SheetSelector sheetSelector) throws IOException, InvalidFormatException {
-        List<EventSheet> allSheets = eventSheetReader.getSheets();
-        List<EventSheet> selectedSheets = sheetSelector.filterSheets(allSheets);
-        List<EventSheet> unselectedSheets = ListUtils.subtract(allSheets, selectedSheets);
+    private List<SheetSource> fetchSelectedSheets(EventSheetReader eventSheetReader, SheetSelector sheetSelector) throws IOException, InvalidFormatException {
+        List<SheetSource> allSheets = eventSheetReader.getSheetSources();
+        List<SheetSource> selectedSheets = sheetSelector.filterSheets(allSheets);
+        List<SheetSource> unselectedSheets = ListUtils.subtract(allSheets, selectedSheets);
 
         // close the inputStreams on the unselected sheets that will _not_ be processed.
         unselectedSheets.forEach(obj -> IOUtils.closeQuietly(obj.getInputStream()));
