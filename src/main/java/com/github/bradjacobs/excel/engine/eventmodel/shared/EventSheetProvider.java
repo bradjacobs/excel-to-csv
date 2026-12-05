@@ -14,6 +14,15 @@ import java.util.List;
 
 public class EventSheetProvider {
 
+    /**
+     * Grabs basic metadata for each sheet from given reader.
+     *   Namely: sheetName, sheetIndex, and the inputStream.
+     *   NOTE: it is the callers' responsibility to close the input streams.
+     * @param reader reader
+     * @return list of EventSheets
+     * @throws IOException exception
+     * @throws InvalidFormatException exception
+     */
     public List<EventSheet> getSheets(XSSFReader reader) throws IOException, InvalidFormatException {
         Validate.isTrue(reader != null, "Must provide an XSSFReader reader");
 
@@ -27,7 +36,6 @@ public class EventSheetProvider {
             sheets.add(new EventSheet(sheetIndex, sheetName, sheetStream));
             sheetIndex++;
         }
-
         return sheets;
     }
 }
