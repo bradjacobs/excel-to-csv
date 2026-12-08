@@ -52,7 +52,7 @@ public class StandardExcelReader implements ExcelWorkbookReader {
 
     private List<SheetContent> toSheetContents(List<WorkbookSheetInfo> selectedSheets) {
         return selectedSheets.stream()
-                .map(wsi -> sheetReader.toSheetContent(wsi.getSheet()))
+                .map(wsi -> sheetReader.toSheetContent(wsi.sheet()))
                 .collect(Collectors.toList());
     }
 
@@ -74,30 +74,12 @@ public class StandardExcelReader implements ExcelWorkbookReader {
         return sheetInfos;
     }
 
-    private static class WorkbookSheetInfo implements SheetInfo {
-        private final String sheetName;
-        private final int sheetIndex;
-        private final Sheet sheet;
-
-        public WorkbookSheetInfo(String sheetName, int sheetIndex, Sheet sheet) {
-            this.sheetName = sheetName;
-            this.sheetIndex = sheetIndex;
-            this.sheet = sheet;
-        }
+    private record WorkbookSheetInfo(String sheetName, int sheetIndex, Sheet sheet) implements SheetInfo {
+        @Override
+        public String getName() { return sheetName; }
 
         @Override
-        public String getName() {
-            return sheetName;
-        }
-
-        @Override
-        public int getIndex() {
-            return sheetIndex;
-        }
-
-        public Sheet getSheet() {
-            return sheet;
-        }
+        public int getIndex() { return sheetIndex; }
     }
 
     public static Builder builder() {
