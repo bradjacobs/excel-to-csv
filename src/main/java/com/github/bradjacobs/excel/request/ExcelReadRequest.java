@@ -88,8 +88,8 @@ public class ExcelReadRequest {
 
         // Constructor enforces at least one required field
         private Builder(Path path, URL url) {
-            Validate.isTrue(path != null || url != null,
-                    "Either file path or url must be provided");
+            Validate.isTrue(path != null ^ url != null,
+                    "Exactly one source must be provided: file path or url");
             this.path = path;
             this.url = url;
         }

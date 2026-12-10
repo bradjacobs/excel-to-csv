@@ -86,14 +86,14 @@ class ExcelReadRequestTest {
         void forPathWithNullCreatesRequestWithNullPathAndFailsOnBuild() {
             IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                     () -> ExcelReadRequest.from((Path)null).build());
-            assertEquals("Either file path or url must be provided", exception.getMessage());
+            assertEquals("Exactly one source must be provided: file path or url", exception.getMessage());
         }
 
         @Test
         void forFileWithNullCreatesRequestWithNullPathAndFailsOnBuild() {
             IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                     () -> ExcelReadRequest.from((File)null).build());
-            assertEquals("Either file path or url must be provided", exception.getMessage());
+            assertEquals("Exactly one source must be provided: file path or url", exception.getMessage());
         }
 
         @Test

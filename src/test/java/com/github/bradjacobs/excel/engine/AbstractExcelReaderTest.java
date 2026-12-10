@@ -471,7 +471,7 @@ public abstract class AbstractExcelReaderTest<T extends ExcelWorkbookReader, B e
     private static List<Arguments> invalidInputPaths() {
         return Arrays.asList(
                 arguments(named("File Not Found", INPUT_FILE_NOT_FOUND_PATH), FileNotFoundException.class, "Invalid Excel file path: /bogus/path/here/file.xlsx"),
-                arguments(named("Null Input", null), IllegalArgumentException.class, "Either file path or url must be provided"),
+                arguments(named("Null Input", null), IllegalArgumentException.class, "Exactly one source must be provided: file path or url"),
                 arguments(named("Invalid Excel File Input", TEXT_FILE_PATH), IOException.class, null),
                 arguments(named("Directory Input", DIR_PATH), IllegalArgumentException.class, "The input file cannot be a directory.")
         );
@@ -480,7 +480,7 @@ public abstract class AbstractExcelReaderTest<T extends ExcelWorkbookReader, B e
     private static List<Arguments> invalidInputUrls() {
         return Arrays.asList(
                 arguments(named("Url Not Found", INPUT_FILE_NOT_FOUND_URL), ConnectException.class, null),
-                arguments(named("Null Input", null), IllegalArgumentException.class, "Either file path or url must be provided"),
+                arguments(named("Null Input", null), IllegalArgumentException.class, "Exactly one source must be provided: file path or url"),
                 arguments(named("Directory Input", "file:///"), IllegalArgumentException.class, "The input file cannot be a directory."),
                 arguments(named("Invalid Url Protocol", "jar:file:/C:/foo/jar/parser.jar!/test.xlsx"), IllegalArgumentException.class, "URL has an unsupported protocol: jar")
         );
