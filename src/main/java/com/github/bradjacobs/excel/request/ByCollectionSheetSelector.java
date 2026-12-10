@@ -51,7 +51,7 @@ abstract class ByCollectionSheetSelector<T> implements SheetSelector {
         return valueList.stream()
                 .map(value -> Optional.ofNullable(sheetMap.get(normalizeValue(value)))
                         .orElseThrow(() -> new IllegalArgumentException("Requested Excel sheet not found: '" + value + "'")))
-                .collect(Collectors.toList());
+                .toList();
     }
 
     // Each subclass can normalize its key if needed

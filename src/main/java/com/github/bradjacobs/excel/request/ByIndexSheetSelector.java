@@ -8,7 +8,6 @@ import org.apache.commons.lang3.Validate;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class ByIndexSheetSelector extends ByCollectionSheetSelector<Integer> {
 
@@ -35,6 +34,6 @@ public class ByIndexSheetSelector extends ByCollectionSheetSelector<Integer> {
     private static List<Integer> toIntCollection(int... values) {
         return values == null ? null : Arrays.stream(values)
                 .boxed()
-                .collect(Collectors.toList());
+                .toList();
     }
 }

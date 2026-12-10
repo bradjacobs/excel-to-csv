@@ -11,7 +11,6 @@ import org.junit.jupiter.api.TestInstance;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -54,7 +53,7 @@ abstract class SheetContentTest {
     protected static List<List<String>> matrixToList(String[][] matrix) {
         return Arrays.stream(matrix)
                 .map(Arrays::asList)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     abstract protected SheetContent createDefaultSheetContent();

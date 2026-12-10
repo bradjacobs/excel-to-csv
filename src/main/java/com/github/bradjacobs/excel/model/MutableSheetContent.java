@@ -10,7 +10,6 @@ import org.apache.commons.lang3.Validate;
 import java.io.Serial;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -322,9 +321,7 @@ public class MutableSheetContent implements SheetContent {
     private List<List<String>> toFixedSizedRows(List<List<String>> inputRows) {
         return inputRows.stream()
                 .map(this::toFixedSizedRow)
-                .collect(Collectors.collectingAndThen(
-                        Collectors.toList(),
-                        Collections::unmodifiableList));
+                .toList();
     }
 
     private List<String> toFixedSizedRow(List<String> inputRow) {

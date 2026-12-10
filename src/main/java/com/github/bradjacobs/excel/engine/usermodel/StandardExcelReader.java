@@ -18,7 +18,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * Reads an Excel File sheets
@@ -53,7 +52,7 @@ public class StandardExcelReader implements ExcelWorkbookReader {
     private List<SheetContent> toSheetContents(List<WorkbookSheetInfo> selectedSheets) {
         return selectedSheets.stream()
                 .map(wsi -> sheetReader.toSheetContent(wsi.sheet()))
-                .collect(Collectors.toList());
+                .toList();
     }
 
     /**

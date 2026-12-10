@@ -93,9 +93,9 @@ public class SimplePoiExampleExcelReader {
                         return IntStream.range(0, row.getLastCellNum())
                                 .mapToObj(colIndex ->
                                         formatter.formatCellValue(row.getCell(colIndex)).trim())
-                                .collect(Collectors.toList());
+                                .toList();
                     })
-                    .collect(Collectors.toList());
+                    .toList();
         }
     }
 
@@ -122,7 +122,7 @@ public class SimplePoiExampleExcelReader {
                                 .mapToObj(colIndex -> getCellValue(row != null ? row.getCell(colIndex) : null))
                                 .collect(Collectors.toList());
                     })
-                    .collect(Collectors.toList());
+                    .toList();
         }
     }
 
