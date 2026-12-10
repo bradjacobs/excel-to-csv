@@ -107,7 +107,7 @@ public class RowDataUtil {
         }
 
         List<String> firstRow = rows.get(0);
-        Validate.isTrue(firstRow != null, "Firsr row cannot be null.");
+        Validate.isTrue(firstRow != null, "First row cannot be null.");
         int expectedSize = firstRow.size();
 
         // Directly loop through every row (including the first one)
