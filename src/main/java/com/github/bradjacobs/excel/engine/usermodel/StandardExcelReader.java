@@ -5,6 +5,7 @@ package com.github.bradjacobs.excel.engine.usermodel;
 
 import com.github.bradjacobs.excel.api.ExcelWorkbookReader;
 import com.github.bradjacobs.excel.config.SheetConfig;
+import com.github.bradjacobs.excel.engine.shared.PoiMemorySettings;
 import com.github.bradjacobs.excel.model.SheetContent;
 import com.github.bradjacobs.excel.request.ExcelReadRequest;
 import com.github.bradjacobs.excel.request.SheetInfo;
@@ -28,10 +29,7 @@ public class StandardExcelReader implements ExcelWorkbookReader {
 
     private StandardExcelReader(SheetConfig config) {
         this.sheetReader = new StandardSheetReader(config);
-
-        // override the internal POI utils size limit to allow for 'bigger Excel files'
-        //   (as of POI version 5.2.0 the default value is 100_000_000)
-        org.apache.poi.util.IOUtils.setByteArrayMaxOverride(Integer.MAX_VALUE);
+        PoiMemorySettings.allowLargeWorkbooks();
     }
 
     @Override

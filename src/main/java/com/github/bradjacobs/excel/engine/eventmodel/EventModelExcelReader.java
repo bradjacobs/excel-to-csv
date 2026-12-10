@@ -9,6 +9,7 @@ import com.github.bradjacobs.excel.engine.eventmodel.shared.SheetSource;
 import com.github.bradjacobs.excel.engine.eventmodel.shared.EventSheetReader;
 import com.github.bradjacobs.excel.engine.eventmodel.xssf.XssfEventSheetReader;
 import com.github.bradjacobs.excel.engine.eventmodel.xssfb.XssfbEventSheetReader;
+import com.github.bradjacobs.excel.engine.shared.PoiMemorySettings;
 import com.github.bradjacobs.excel.model.BasicSheetContent;
 import com.github.bradjacobs.excel.model.SheetContent;
 import com.github.bradjacobs.excel.request.ExcelReadRequest;
@@ -46,10 +47,7 @@ public class EventModelExcelReader implements ExcelWorkbookReader {
      */
     private EventModelExcelReader(SheetConfig config) {
         this.sheetConfig = config;
-
-        // override the internal POI utils size limit to allow for 'bigger Excel files'
-        //   (as of POI version 5.2.0 the default value is 100_000_000)
-        org.apache.poi.util.IOUtils.setByteArrayMaxOverride(Integer.MAX_VALUE);
+        PoiMemorySettings.allowLargeWorkbooks();
     }
 
     @Override
