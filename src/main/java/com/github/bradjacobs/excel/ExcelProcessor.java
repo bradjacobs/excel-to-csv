@@ -10,6 +10,7 @@ import com.github.bradjacobs.excel.engine.usermodel.StandardExcelReader;
 import com.github.bradjacobs.excel.model.SheetContent;
 import com.github.bradjacobs.excel.request.ExcelReadRequest;
 import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
 
 import java.io.IOException;
@@ -54,7 +55,11 @@ public class ExcelProcessor implements ExcelWorkbookReader {
     private boolean hasEventSupportedExtension(ExcelReadRequest request) {
         String sourceLocation = resolveSourceLocation(request);
         String fileExtension = FilenameUtils.getExtension(sourceLocation);
-        if (fileExtension == null) {
+
+        // NOTE: if there is no file extension just 'assume' it does not
+        // support the event implemenation (rather than try to inspect
+        // the inputstream to confirm.
+        if (StringUtils.isEmpty(fileExtension)) {
             return false;
         }
         fileExtension = fileExtension.toLowerCase(Locale.ROOT);

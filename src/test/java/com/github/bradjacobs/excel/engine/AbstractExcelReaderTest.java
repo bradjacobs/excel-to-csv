@@ -462,6 +462,15 @@ public abstract class AbstractExcelReaderTest<T extends ExcelWorkbookReader, B e
         assertEquals("4/30/08", matrix[3][1]);
     }
 
+    // ensure can read file without an extension without error
+    @Test
+    void emptyFileExtension() throws IOException {
+        Path noExtFilePath = getResourceFilePath("no_ext_test_data");
+        T sheetReader = createBuilder().build();
+        ExcelReadRequest request = createRequest(noExtFilePath);
+        sheetReader.readSheet(request);
+    }
+
     private static final String TEXT_FILE_PATH = getResourceFilePath("fake.txt").toAbsolutePath().toString();
     private static final String DIR_PATH = Paths.get("").toAbsolutePath().toString();
 
