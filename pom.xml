@@ -14,13 +14,24 @@
 		<maven.compiler.release>17</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<!-- dependency versions -->
 		<apache.poi.version>6.0.1</apache.poi.version>
 		<commons.io.version>2.22.0</commons.io.version>
 		<commons.lang3.version>3.22.0</commons.lang3.version>
 		<commons.collections4.version>4.6.0</commons.collections4.version>
 		<commons.codec.version>1.23.0</commons.codec.version>
+		<!-- test dependency versions -->
 		<junit.version>6.1.3</junit.version>
 		<mockito.version>5.25.0</mockito.version>
+		<archunit.version>1.4.2</archunit.version>
+		<!-- plugin versions -->
+		<maven.compiler.plugin.version>3.15.0</maven.compiler.plugin.version>
+		<maven.surefire.plugin.version>3.5.4</maven.surefire.plugin.version>
+		<maven.source.plugin.version>3.4.0</maven.source.plugin.version>
+		<maven.dependency.plugin.version>3.6.0</maven.dependency.plugin.version>
+		<maven.enforcer.plugin.version>3.1.0</maven.enforcer.plugin.version>
+		<spotbugs.maven.plugin.version>4.9.8.3</spotbugs.maven.plugin.version>
+		<spotless.maven.plugin.version>2.43.0</spotless.maven.plugin.version>
 	</properties>
 
 	<dependencies>
@@ -79,7 +90,7 @@
 		<dependency>
 			<groupId>com.tngtech.archunit</groupId>
 			<artifactId>archunit</artifactId>
-			<version>1.4.2</version>
+			<version>${archunit.version}</version>
 			<scope>test</scope>
 		</dependency>
 		<!-- TOOD below can silence logger warns in Tests, but will do logger research later -->
@@ -119,7 +130,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.15.0</version>
+				<version>${maven.compiler.plugin.version}</version>
 				<configuration>
 					<source>${java.version}</source>
 					<target>${java.version}</target>
@@ -132,9 +143,10 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
-				<version>3.5.4</version>
+				<version>${maven.surefire.plugin.version}</version>
 				<configuration>
 					<excludes>
+						<!-- todo: add back this test or remove line below -->
 						<exclude>**/InternetExcelReaderTest.java</exclude>
 					</excludes>
 				</configuration>
@@ -142,7 +154,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-source-plugin</artifactId>
-				<version>3.4.0</version>
+				<version>${maven.source.plugin.version}</version>
 				<executions>
 					<execution>
 						<id>attach-sources</id>
@@ -159,7 +171,7 @@
 			<plugin>
 				<groupId>com.github.spotbugs</groupId>
 				<artifactId>spotbugs-maven-plugin</artifactId>
-				<version>4.9.8.3</version>
+				<version>${spotbugs.maven.plugin.version}</version>
 				<executions>
 					<execution>
 						<phase>verify</phase>
@@ -187,7 +199,7 @@
 			<plugin>
 				<groupId>com.diffplug.spotless</groupId>
 				<artifactId>spotless-maven-plugin</artifactId>
-				<version>2.43.0</version>
+				<version>${spotless.maven.plugin.version}</version>
 				<configuration>
 					<java>
 						<!-- Remove unused imports -->
@@ -214,7 +226,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-dependency-plugin</artifactId>
-				<version>3.6.0</version>
+				<version>${maven.dependency.plugin.version}</version>
 				<executions>
 					<execution>
 						<id>analyze-dependencies</id>
@@ -234,7 +246,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-enforcer-plugin</artifactId>
-				<version>3.1.0</version>
+				<version>${maven.enforcer.plugin.version}</version>
 				<executions>
 					<execution>
 						<phase>verify</phase>
