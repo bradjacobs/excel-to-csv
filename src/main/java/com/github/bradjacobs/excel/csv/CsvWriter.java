@@ -32,18 +32,36 @@ import java.util.function.Predicate;
 public class CsvWriter {
     private static final Set<String> ALLOWED_OUTPUT_FILE_EXTENSIONS = Set.of("csv", "txt", "");
     private static final Set<Character> VALID_DELIMITERS = Set.of(',', '\t', ';', ':', '|');
-    private static final String NEW_LINE = System.lineSeparator();
     private static final String BOM = "\uFEFF"; // byte order marker for files with unicode.
 
     private static final QuoteMode DEFAULT_MODE = QuoteMode.NORMAL;
+    private static final RecordSeparator DEFAULT_SEPARATOR = RecordSeparator.SYSTEM;
     private static final char DEFAULT_DELIMITER = ',';
     private static final boolean DEFAULT_SAVE_W_BOM = true;
     private static final boolean DEFAULT_ALLOW_OVERWRITE_FILE = false;
 
     private final Predicate<String> quoteRule;
+    private final RecordSeparator recordSeparator;
     private final char delimiter;
     private final boolean saveUnicodeFileWithBom;
     private final boolean allowOverwriteFile;
+
+    public enum RecordSeparator {
+        SYSTEM(System.lineSeparator()),
+        CRLF ("\r\n"),
+        LF ("\n");
+
+        private final String separator;
+
+        RecordSeparator(String s) {
+            separator = s;
+        }
+
+        @Override
+        public String toString() {
+            return separator;
+        }
+    }
 
     public static void writeToFile(Path outputPath, SheetContent sheetContent) throws IOException {
         writeToFile(outputPath, sheetContent, DEFAULT_MODE);
@@ -65,6 +83,7 @@ public class CsvWriter {
 
     private CsvWriter(Builder builder) {
         this.quoteRule = builder.quoteMode.createPredicate(builder.delimiter);
+        this.recordSeparator = builder.recordSeparator;
         this.delimiter = builder.delimiter;
         this.allowOverwriteFile = builder.allowOverwriteFile;
         this.saveUnicodeFileWithBom = builder.saveUnicodeFileWithBom;
@@ -123,6 +142,7 @@ public class CsvWriter {
             return "";
         }
         List<List<String>> rows = sheetContent.getRows();
+        String newLineSeparaor = this.recordSeparator.toString();
 
         StringBuilder sb = new StringBuilder();
         int columnCount = sheetContent.getColumnCount();
@@ -130,7 +150,7 @@ public class CsvWriter {
 
         for (List<String> row : rows) {
             if (!sb.isEmpty()) {
-                sb.append(NEW_LINE);
+                sb.append(newLineSeparaor);
             }
             for (int i = 0; i < columnCount; i++) {
                 String cellValue = row.get(i);
@@ -250,6 +270,7 @@ public class CsvWriter {
 
     public static class Builder {
         private QuoteMode quoteMode = DEFAULT_MODE;
+        private RecordSeparator recordSeparator = DEFAULT_SEPARATOR;
         private char delimiter = DEFAULT_DELIMITER;
         private boolean saveUnicodeFileWithBom = DEFAULT_SAVE_W_BOM;
         private boolean allowOverwriteFile = DEFAULT_ALLOW_OVERWRITE_FILE;
@@ -259,6 +280,12 @@ public class CsvWriter {
         public Builder quoteMode(QuoteMode quoteMode) {
             Validate.isTrue(quoteMode != null, "QuoteMode cannot be null.");
             this.quoteMode = quoteMode;
+            return this;
+        }
+
+        public Builder separator(RecordSeparator recordSeparator) {
+            Validate.isTrue(recordSeparator != null, "RecordSeparator cannot be null.");
+            this.recordSeparator = recordSeparator;
             return this;
         }
 
