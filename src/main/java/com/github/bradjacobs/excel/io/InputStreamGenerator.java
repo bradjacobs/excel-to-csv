@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
 import java.net.URLConnection;
+import java.nio.file.AccessDeniedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -55,16 +56,19 @@ public class InputStreamGenerator {
         return new BufferedInputStream(urlInputStream);
     }
 
-    private static void validatePath(Path inputFile) throws FileNotFoundException {
+    private static void validatePath(Path inputFile) throws IOException {
         Validate.isTrue(inputFile != null, "Must provide an input file.");
         Validate.isTrue(!Files.isDirectory(inputFile), "The input file cannot be a directory.");
         if (!Files.exists(inputFile)) {
             // throw a different exception for FileNotFound
             throw new FileNotFoundException(String.format("Invalid Excel file path: %s", inputFile.toAbsolutePath()));
         }
+        if (!Files.isReadable(inputFile)) {
+            throw new AccessDeniedException(inputFile.toString(), null, "Excel file is not readable");
+        }
     }
 
-    private static void validateFile(File inputFile) throws FileNotFoundException {
+    private static void validateFile(File inputFile) throws IOException {
         Validate.isTrue(inputFile != null, "Must provide an input file.");
         validatePath(inputFile.toPath());
     }
