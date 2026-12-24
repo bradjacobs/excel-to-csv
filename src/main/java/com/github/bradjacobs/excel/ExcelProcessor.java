@@ -57,8 +57,8 @@ public class ExcelProcessor implements ExcelWorkbookReader {
         String fileExtension = FilenameUtils.getExtension(sourceLocation);
 
         // NOTE: if there is no file extension just 'assume' it does not
-        // support the event implemenation (rather than try to inspect
-        // the inputstream to confirm.
+        // support the event implementation (rather than try to inspect
+        // the inputStream to confirm.
         if (StringUtils.isEmpty(fileExtension)) {
             return false;
         }
