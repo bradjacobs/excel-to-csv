@@ -5,8 +5,8 @@ package com.github.bradjacobs.excel.engine.eventmodel;
 
 import com.github.bradjacobs.excel.api.ExcelWorkbookReader;
 import com.github.bradjacobs.excel.config.SheetConfig;
-import com.github.bradjacobs.excel.engine.eventmodel.shared.SheetSource;
 import com.github.bradjacobs.excel.engine.eventmodel.shared.EventSheetReader;
+import com.github.bradjacobs.excel.engine.eventmodel.shared.SheetSource;
 import com.github.bradjacobs.excel.engine.eventmodel.xssf.XssfEventSheetReader;
 import com.github.bradjacobs.excel.engine.eventmodel.xssfb.XssfbEventSheetReader;
 import com.github.bradjacobs.excel.engine.shared.PoiMemorySettings;

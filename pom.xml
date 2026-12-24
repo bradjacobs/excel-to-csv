@@ -24,13 +24,13 @@
 		<mockito.version>5.25.0</mockito.version>
 		<archunit.version>1.4.2</archunit.version>
 		<!-- plugin versions -->
-		<maven.compiler.plugin.version>3.15.0</maven.compiler.plugin.version>
-		<maven.surefire.plugin.version>3.5.4</maven.surefire.plugin.version>
+		<maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
+		<maven.surefire.plugin.version>3.6.1</maven.surefire.plugin.version> <!-- newer version avail after mvn version update -->
 		<maven.source.plugin.version>3.4.0</maven.source.plugin.version>
-		<maven.dependency.plugin.version>3.6.0</maven.dependency.plugin.version>
-		<maven.enforcer.plugin.version>3.1.0</maven.enforcer.plugin.version>
-		<spotbugs.maven.plugin.version>4.9.8.3</spotbugs.maven.plugin.version>
-		<spotless.maven.plugin.version>2.43.0</spotless.maven.plugin.version>
+		<maven.dependency.plugin.version>3.11.0</maven.dependency.plugin.version>
+		<maven.enforcer.plugin.version>3.7.0</maven.enforcer.plugin.version>
+		<spotbugs.maven.plugin.version>4.9.8.5</spotbugs.maven.plugin.version>  <!-- newer version avail after mvn version update -->
+		<spotless.maven.plugin.version>3.12.0</spotless.maven.plugin.version>
 	</properties>
 
 	<dependencies>
@@ -200,8 +200,16 @@
 				<version>${spotless.maven.plugin.version}</version>
 				<configuration>
 					<java>
-						<!-- Remove unused imports -->
+						<!-- Allow  spotless:off and  spotless:on -->
+						<toggleOffOn />
+
+						<!-- import checks -->
 						<removeUnusedImports />
+						<importOrder>
+							<order>,javax,java,\#</order>
+						</importOrder>
+						<forbidWildcardImports />
+
 						<!-- Remove trailing whitespace -->
 						<trimTrailingWhitespace />
 						<!-- Ensure file ends with newline -->
