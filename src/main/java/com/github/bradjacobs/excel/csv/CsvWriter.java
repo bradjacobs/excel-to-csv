@@ -142,7 +142,7 @@ public class CsvWriter {
             return "";
         }
         List<List<String>> rows = sheetContent.getRows();
-        String newLineSeparaor = this.recordSeparator.toString();
+        String newLineSeparator = this.recordSeparator.toString();
 
         StringBuilder sb = new StringBuilder();
         int columnCount = sheetContent.getColumnCount();
@@ -150,7 +150,7 @@ public class CsvWriter {
 
         for (List<String> row : rows) {
             if (!sb.isEmpty()) {
-                sb.append(newLineSeparaor);
+                sb.append(newLineSeparator);
             }
             for (int i = 0; i < columnCount; i++) {
                 String cellValue = row.get(i);
