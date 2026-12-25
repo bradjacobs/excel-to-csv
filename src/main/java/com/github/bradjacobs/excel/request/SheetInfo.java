@@ -4,6 +4,6 @@
 package com.github.bradjacobs.excel.request;
 
 public interface SheetInfo {
-    String getName();
-    int getIndex();
+    String name();
+    int index();
 }

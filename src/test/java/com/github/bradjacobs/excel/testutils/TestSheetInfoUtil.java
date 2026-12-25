@@ -10,12 +10,12 @@ public class TestSheetInfoUtil {
     public static SheetInfo sheet(String name, int index) {
         return new SheetInfo() {
             @Override
-            public String getName() {
+            public String name() {
                 return name;
             }
 
             @Override
-            public int getIndex() {
+            public int index() {
                 return index;
             }
         };

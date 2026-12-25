@@ -41,8 +41,8 @@ class ByIndexSheetSelectorTest {
                     sheet("two", 2)
             ));
             assertEquals(2, result.size(), "Mismatch expected sheet count");
-            assertEquals(2, result.get(0).getIndex());
-            assertEquals(0, result.get(1).getIndex());
+            assertEquals(2, result.get(0).index());
+            assertEquals(0, result.get(1).index());
         }
     }
 

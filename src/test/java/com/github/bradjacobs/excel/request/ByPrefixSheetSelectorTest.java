@@ -44,8 +44,8 @@ class ByPrefixSheetSelectorTest {
             ));
 
             assertEquals(2, result.size());
-            assertEquals("v1_Data", result.get(0).getName());
-            assertEquals("V1_Notes", result.get(1).getName());
+            assertEquals("v1_Data", result.get(0).name());
+            assertEquals("V1_Notes", result.get(1).name());
         }
 
         @Test
@@ -60,9 +60,9 @@ class ByPrefixSheetSelectorTest {
             ));
 
             assertEquals(3, result.size());
-            assertEquals("cat", result.get(0).getName());
-            assertEquals("cow", result.get(1).getName());
-            assertEquals("dog", result.get(2).getName());
+            assertEquals("cat", result.get(0).name());
+            assertEquals("cow", result.get(1).name());
+            assertEquals("dog", result.get(2).name());
         }
 
         @Test
@@ -80,10 +80,10 @@ class ByPrefixSheetSelectorTest {
             ));
 
             assertEquals(4, result.size());
-            assertEquals("aaa1", result.get(0).getName());
-            assertEquals("Aaa2", result.get(1).getName());
-            assertEquals("a3", result.get(2).getName());
-            assertEquals("a4", result.get(3).getName());
+            assertEquals("aaa1", result.get(0).name());
+            assertEquals("Aaa2", result.get(1).name());
+            assertEquals("a3", result.get(2).name());
+            assertEquals("a4", result.get(3).name());
         }
 
         @Nested

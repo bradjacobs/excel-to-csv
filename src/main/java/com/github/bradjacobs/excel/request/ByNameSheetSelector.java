@@ -25,7 +25,7 @@ public class ByNameSheetSelector extends ByCollectionSheetSelector<String> {
 
     @Override
     protected String extractSheetInfoKey(SheetInfo sheetInfo) {
-        return sheetInfo.getName();
+        return sheetInfo.name();
     }
 
     @Override

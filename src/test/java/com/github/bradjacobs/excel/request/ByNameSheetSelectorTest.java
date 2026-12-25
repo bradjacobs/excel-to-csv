@@ -47,8 +47,8 @@ class ByNameSheetSelectorTest {
             ));
 
             assertEquals(2, result.size());
-            assertEquals("alpha", result.get(0).getName());
-            assertEquals("beta", result.get(1).getName());
+            assertEquals("alpha", result.get(0).name());
+            assertEquals("beta", result.get(1).name());
         }
 
         @Test
@@ -62,8 +62,8 @@ class ByNameSheetSelectorTest {
             ));
 
             assertEquals(2, result.size());
-            assertEquals("alpha", result.get(0).getName());
-            assertEquals("beta", result.get(1).getName());
+            assertEquals("alpha", result.get(0).name());
+            assertEquals("beta", result.get(1).name());
         }
 
         @Test
@@ -77,8 +77,8 @@ class ByNameSheetSelectorTest {
             ));
 
             assertEquals(2, result.size());
-            assertEquals("Gamma", result.get(0).getName());
-            assertEquals("Alpha", result.get(1).getName());
+            assertEquals("Gamma", result.get(0).name());
+            assertEquals("Alpha", result.get(1).name());
         }
     }
 

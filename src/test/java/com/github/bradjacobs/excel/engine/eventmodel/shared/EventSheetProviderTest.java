@@ -40,15 +40,15 @@ class EventSheetProviderTest {
             sheetSources = eventSheetProvider.getSheets(reader);
             for (int i = 0; i < sheetSources.size(); i++) {
                 SheetSource sheet = sheetSources.get(i);
-                assertEquals(i, sheet.getIndex());
-                assertEquals(expectedSheetNames[i], sheet.getName());
-                assertNotNull(sheet.getInputStream());
+                assertEquals(i, sheet.index());
+                assertEquals(expectedSheetNames[i], sheet.name());
+                assertNotNull(sheet.inputStream());
             }
         }
         finally {
             if (sheetSources != null) {
                 for (SheetSource sheetSource : sheetSources) {
-                    IOUtils.closeQuietly(sheetSource.getInputStream());
+                    IOUtils.closeQuietly(sheetSource.inputStream());
                 }
             }
         }

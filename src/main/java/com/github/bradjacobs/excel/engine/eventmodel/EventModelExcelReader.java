@@ -65,9 +65,9 @@ public class EventModelExcelReader implements ExcelWorkbookReader {
             List<SheetSource> selectedSheets = fetchSelectedSheets(eventSheetReader, request.getSheetSelector());
 
             for (SheetSource selectedSheet : selectedSheets) {
-                try (InputStream sheetInputStream = selectedSheet.getInputStream()) {
+                try (InputStream sheetInputStream = selectedSheet.inputStream()) {
                     List<List<String>> sheetDataRows = eventSheetReader.read(sheetInputStream);
-                    sheetContentList.add(new BasicSheetContent(selectedSheet.getName(), sheetDataRows));
+                    sheetContentList.add(new BasicSheetContent(selectedSheet.name(), sheetDataRows));
                 }
             }
         }
@@ -84,7 +84,7 @@ public class EventModelExcelReader implements ExcelWorkbookReader {
         List<SheetSource> unselectedSheets = ListUtils.subtract(allSheets, selectedSheets);
 
         // close the inputStreams on the unselected sheets that will _not_ be processed.
-        unselectedSheets.forEach(obj -> IOUtils.closeQuietly(obj.getInputStream()));
+        unselectedSheets.forEach(obj -> IOUtils.closeQuietly(obj.inputStream()));
 
         return selectedSheets;
     }

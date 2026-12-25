@@ -73,10 +73,10 @@ public class StandardExcelReader implements ExcelWorkbookReader {
 
     private record WorkbookSheetInfo(String sheetName, int sheetIndex, Sheet sheet) implements SheetInfo {
         @Override
-        public String getName() { return sheetName; }
+        public String name() { return sheetName; }
 
         @Override
-        public int getIndex() { return sheetIndex; }
+        public int index() { return sheetIndex; }
     }
 
     public static Builder builder() {

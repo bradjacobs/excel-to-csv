@@ -21,7 +21,7 @@ public class ByIndexSheetSelector extends ByCollectionSheetSelector<Integer> {
 
     @Override
     protected Integer extractSheetInfoKey(SheetInfo sheetInfo) {
-        return sheetInfo.getIndex();
+        return sheetInfo.index();
     }
 
     @Override

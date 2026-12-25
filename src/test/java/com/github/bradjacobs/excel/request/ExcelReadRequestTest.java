@@ -68,7 +68,7 @@ class ExcelReadRequestTest {
             // confirm the 'default sheet selector' was applied.
             List<SheetInfo> filteredSheetList = request.getSheetSelector().filterSheets(TEST_SHEETS);
             assertEquals(1, filteredSheetList.size());
-            assertEquals(0, filteredSheetList.get(0).getIndex());
+            assertEquals(0, filteredSheetList.get(0).index());
             assertNull(request.getPassword());
         }
 
@@ -123,7 +123,7 @@ class ExcelReadRequestTest {
             assertSame(selector, request.getSheetSelector());
             List<SheetInfo> filteredSheetList = request.getSheetSelector().filterSheets(TEST_SHEETS);
             assertEquals(1, filteredSheetList.size());
-            assertEquals(2, filteredSheetList.get(0).getIndex());
+            assertEquals(2, filteredSheetList.get(0).index());
         }
 
         @Test
@@ -149,7 +149,7 @@ class ExcelReadRequestTest {
             // confirm our custom sheet selector was applied.
             List<SheetInfo> filteredSheetList = request.getSheetSelector().filterSheets(TEST_SHEETS);
             assertEquals(1, filteredSheetList.size());
-            assertEquals(2, filteredSheetList.get(0).getIndex());
+            assertEquals(2, filteredSheetList.get(0).index());
         }
 
         @Test
@@ -162,8 +162,8 @@ class ExcelReadRequestTest {
             // confirm our custom sheet selector was applied.
             List<SheetInfo> filteredSheetList = request.getSheetSelector().filterSheets(TEST_SHEETS);
             assertEquals(2, filteredSheetList.size());
-            assertEquals(2, filteredSheetList.get(0).getIndex());
-            assertEquals(1, filteredSheetList.get(1).getIndex());
+            assertEquals(2, filteredSheetList.get(0).index());
+            assertEquals(1, filteredSheetList.get(1).index());
         }
 
         @Test
@@ -176,8 +176,8 @@ class ExcelReadRequestTest {
             // confirm our custom sheet selector was applied.
             List<SheetInfo> filteredSheetList = request.getSheetSelector().filterSheets(TEST_SHEETS);
             assertEquals(2, filteredSheetList.size());
-            assertEquals(2, filteredSheetList.get(0).getIndex());
-            assertEquals(1, filteredSheetList.get(1).getIndex());
+            assertEquals(2, filteredSheetList.get(0).index());
+            assertEquals(1, filteredSheetList.get(1).index());
         }
 
         @Test
@@ -190,7 +190,7 @@ class ExcelReadRequestTest {
             // confirm our custom sheet selector was applied.
             List<SheetInfo> filteredSheetList = request.getSheetSelector().filterSheets(TEST_SHEETS);
             assertEquals(1, filteredSheetList.size());
-            assertEquals("BBB", filteredSheetList.get(0).getName());
+            assertEquals("BBB", filteredSheetList.get(0).name());
         }
 
         @Test
@@ -203,8 +203,8 @@ class ExcelReadRequestTest {
             // confirm our custom sheet selector was applied.
             List<SheetInfo> filteredSheetList = request.getSheetSelector().filterSheets(TEST_SHEETS);
             assertEquals(2, filteredSheetList.size());
-            assertEquals("CCC", filteredSheetList.get(0).getName());
-            assertEquals("AAA", filteredSheetList.get(1).getName());
+            assertEquals("CCC", filteredSheetList.get(0).name());
+            assertEquals("AAA", filteredSheetList.get(1).name());
         }
 
         @Test
@@ -217,8 +217,8 @@ class ExcelReadRequestTest {
             // confirm our custom sheet selector was applied.
             List<SheetInfo> filteredSheetList = request.getSheetSelector().filterSheets(TEST_SHEETS);
             assertEquals(2, filteredSheetList.size());
-            assertEquals("CCC", filteredSheetList.get(0).getName());
-            assertEquals("AAA", filteredSheetList.get(1).getName());
+            assertEquals("CCC", filteredSheetList.get(0).name());
+            assertEquals("AAA", filteredSheetList.get(1).name());
         }
 
         @Test
@@ -231,8 +231,8 @@ class ExcelReadRequestTest {
             // confirm our custom sheet selector was applied.
             List<SheetInfo> filteredSheetList = request.getSheetSelector().filterSheets(TEST_PREFIX_SHEETS);
             assertEquals(2, filteredSheetList.size());
-            assertEquals("bb2", filteredSheetList.get(0).getName());
-            assertEquals("bb3", filteredSheetList.get(1).getName());
+            assertEquals("bb2", filteredSheetList.get(0).name());
+            assertEquals("bb3", filteredSheetList.get(1).name());
         }
 
         @Test
@@ -245,10 +245,10 @@ class ExcelReadRequestTest {
             // confirm our custom sheet selector was applied.
             List<SheetInfo> filteredSheetList = request.getSheetSelector().filterSheets(TEST_PREFIX_SHEETS);
             assertEquals(4, filteredSheetList.size());
-            assertEquals("cat1", filteredSheetList.get(0).getName());
-            assertEquals("cat2", filteredSheetList.get(1).getName());
-            assertEquals("Aaa", filteredSheetList.get(2).getName());
-            assertEquals("abc", filteredSheetList.get(3).getName());
+            assertEquals("cat1", filteredSheetList.get(0).name());
+            assertEquals("cat2", filteredSheetList.get(1).name());
+            assertEquals("Aaa", filteredSheetList.get(2).name());
+            assertEquals("abc", filteredSheetList.get(3).name());
         }
 
         @Test
@@ -261,8 +261,8 @@ class ExcelReadRequestTest {
             // confirm our custom sheet selector was applied.
             List<SheetInfo> filteredSheetList = request.getSheetSelector().filterSheets(TEST_PREFIX_SHEETS);
             assertEquals(2, filteredSheetList.size());
-            assertEquals("abc", filteredSheetList.get(0).getName());
-            assertEquals("dog", filteredSheetList.get(1).getName());
+            assertEquals("abc", filteredSheetList.get(0).name());
+            assertEquals("dog", filteredSheetList.get(1).name());
         }
 
         @Test
@@ -276,7 +276,7 @@ class ExcelReadRequestTest {
             // confirm default sheet selector was applied.
             List<SheetInfo> filteredSheetList = request.getSheetSelector().filterSheets(TEST_SHEETS);
             assertEquals(1, filteredSheetList.size());
-            assertEquals(0, filteredSheetList.get(0).getIndex());
+            assertEquals(0, filteredSheetList.get(0).index());
         }
 
         @Test
