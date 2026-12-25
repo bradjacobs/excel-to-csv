@@ -245,7 +245,7 @@ public class SpecialCharacterSanitizer {
      *
      * @return Map of diacritics character to its replacement value
      */
-    public static Map<Character, Character> generateBasicDiacriticsReplacementMap() {
+    private static Map<Character, Character> generateBasicDiacriticsReplacementMap() {
         Map<Character, Character> replacementMap = new LinkedHashMap<>();
         Pattern pattern = Pattern.compile("\\p{M}");
 
