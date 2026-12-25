@@ -245,7 +245,7 @@ public class SpecialCharacterSanitizer {
      *
      * @return Map of diacritics character to its replacement value
      */
-    private static Map<Character, Character> generateBasicDiacriticsReplacementMap() {
+    public static Map<Character, Character> generateBasicDiacriticsReplacementMap() {
         Map<Character, Character> replacementMap = new LinkedHashMap<>();
         Pattern pattern = Pattern.compile("\\p{M}");
 
@@ -254,7 +254,7 @@ public class SpecialCharacterSanitizer {
             String normalized = Normalizer.normalize(input, Normalizer.Form.NFD);
             String output = pattern.matcher(normalized).replaceAll("");
 
-            if (!input.equals(output) && output.length() == 1) {
+            if (output.length() == 1 && !input.equals(output)) {
                 char outChar = output.charAt(0);
                 if (outChar < 255 && outChar != SPACE_CHAR) {
                     replacementMap.put(c, outChar);
